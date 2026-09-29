@@ -1,0 +1,9 @@
+# Repo metadata, not part of the site
+.assetsignore
+wrangler.jsonc
+README.md
+PRE_DEPLOY_CHECKLIST.md
+DEPLOY_GUIDE.md
+.git
+.gitignore
+.DS_Store
