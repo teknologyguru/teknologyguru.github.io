@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Listening Review 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#e8edf1;--ink:#0f1a24;--mute:#51606d;--rule:#b9c4cd;--a:#2342d6;--b:#e8a900;--bar:#2342d6;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e151c;--ink:#e6edf3;--mute:#92a1ae;--rule:#2a3845;--a:#7f98ff;--b:#f2c230;--bar:#7f98ff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e151c;--ink:#e6edf3;--mute:#92a1ae;--rule:#2a3845;--a:#7f98ff;--b:#f2c230;--bar:#7f98ff;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "IBM Plex Sans",system-ui,sans-serif}
+main{max-width:980px;margin:0 auto;padding:40px 22px 80px}
+h1,h2{font-family:"Anybody",Impact,sans-serif;font-stretch:125%;font-weight:800;margin:0;line-height:.95;letter-spacing:-.01em}
+h1{font-size:clamp(44px,9vw,92px)}
+h2{font-size:clamp(26px,4.5vw,40px);margin-bottom:6px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;padding-bottom:36px;border-bottom:3px solid var(--ink)}
+.hero p{color:var(--mute);max-width:44ch}
+.big{color:var(--a)}
+.stats{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:18px}
+.stats b{font:700 26px "Anybody",sans-serif;font-stretch:110%;display:block}
+.stats span{font-size:13px;color:var(--mute)}
+section{padding:38px 0;border-bottom:1px solid var(--rule)}
+.sub{color:var(--mute);margin:0 0 18px;max-width:62ch;font-size:14px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:32px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 54px;gap:4px 10px;margin:9px 0;align-items:end}
+.row .n{overflow-wrap:anywhere;line-height:1.25}
+.row small{display:block;color:var(--mute);font-size:12.5px}
+.row .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.row i{grid-column:1/3;height:5px;background:var(--bar);border-radius:0;display:block}
+.cols h3{font:600 15px "IBM Plex Sans",sans-serif;margin:0 0 8px}
+.chart{display:flex;align-items:flex-end;gap:5px;height:150px;margin-top:6px}
+.chart div{flex:1;background:var(--bar);min-width:0;position:relative}
+.chart div.hi{background:var(--b)}
+.lab{display:flex;gap:5px;font-size:11.5px;color:var(--mute)}.lab span{flex:1;text-align:center}
+.mar{display:grid;grid-template-columns:auto 1fr;gap:6px 26px;align-items:baseline}
+.mar .t{font:800 clamp(52px,12vw,110px)/.9 "Anybody",sans-serif;font-stretch:130%;color:var(--a)}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 18px}dt{color:var(--mute)}dd{margin:0;font-weight:500}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.mar{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){.hero svg path{animation:g 1.2s ease-out both}@keyframes g{from{opacity:0}}}
+:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+</style></head>
+<body><main>
+<div class="hero">
+<div>
+<h1>2026 in <span class="big">10,503</span> plays</h1>
+<p>Data displayed here covers Jan 1 to Nov 27.</p>
+<div class="stats">
+<div><b>~655 h</b><span>estimated listening</span></div>
+<div><b>1,079</b><span>artists</span></div>
+<div><b>4,682</b><span>distinct tracks</span></div>
+<div><b>326</b><span>active days</span></div>
+</div></div>
+<svg id="dial" viewBox="-110 -110 220 220" role="img" aria-label="Plays by hour of day as a 24-hour dial"></svg>
+</div>
+
+<section><h2>Top artists, tracks, albums</h2>
+<p class="sub">They Might Be Giants and Taylor Swift split the top spot almost evenly; a single kids’ album accounts for nearly half of the TMBG plays.</p>
+<div class="cols"><div><h3>Artists</h3><div id="art"></div></div><div><h3>Tracks</h3><div id="trk"></div></div><div><h3>Albums</h3><div id="alb"></div></div></div></section>
+
+<section><h2>Listening patterns</h2>
+<p class="sub">Weekends carry the volume; June and October were the heaviest months. Peaks sit at 7 a.m. and 4 to 5 p.m.</p>
+<div class="cols"><div><h3>By month</h3><div class="chart" id="mo"></div><div class="lab" id="mol"></div></div>
+<div><h3>By weekday</h3><div class="chart" id="wd"></div><div class="lab" id="wdl"></div></div></div>
+<div style="margin-top:26px"><h3 style="font:600 15px 'IBM Plex Sans'">Top artist each month</h3><dl id="tm"></dl></div></section>
+
+<section><h2>Longest session</h2>
+<p class="sub">A session is a run of scrobbles with no gap over 30 minutes.</p>
+<div class="mar"><div class="t">13.1 h</div><dl>
+<dt>Date</dt><dd>June 11, 3:54 a.m. to 4:59 p.m.</dd>
+<dt>Scrobbles</dt><dd>176, across 115 artists</dd>
+<dt>Runner-up</dt><dd>April 26, 7.8 h, 107 scrobbles</dd>
+<dt>Longest daily streak</dt><dd>93 days, Jan 25 to Apr 27</dd></dl></div>
+</section>
+
+<section><h2>Genres</h2>
+<p class="sub">Plays grouped by each track’s primary genre.</p>
+<div id="gen"></div></section>
+
+<section><h2>New discoveries and library additions</h2>
+<div class="cols"><div><h3>185 artists first scrobbled in 2026</h3><div id="new"></div></div>
+<div><h3>2,376 tracks added, 169 albums</h3><div id="add"></div></div></div></section>
+</main>
+<script>
+const D={
+art:[["Taylor Swift",345],["They Might Be Giants",342],["Glenn Gatsby",137],["Parov Stelar",119],["Future Islands",87],["Daft Punk",87],["First to Eleven",83],["The Darkness",81],["Swingrowers",78],["Poppy",78]],
+trk:[["Marvelous","Glenn Gatsby/LVDS",23],["Nothing to Do","Swingrowers",22],["prom dress","mxmtoon",22],["Hardware Software","Allie X",21],["Do You Follow","Belle & Sebastian",21],["Summer Swing","Glenn Gatsby",20],["Young Blood","The Naked and Famous",19],["Bass Kaput","Zombie Nation",19],["Pardon My French","Gramatik",19],["Carried Away","Passion Pit",19]],
+alb:[["Here Come the ABCs","They Might Be Giants",161],["Mission Prohibition","Glenn Gatsby",124],["From a Hole in the Floor to a Fountain of Youth","Future Islands",86],["Permission to Land… Again","The Darkness",79],["Steam Powered Stories (10 Year Anniversary)","The Cog Is Dead",71],["Carl Vine: The Piano Music","Michael Kieran Harvey",61],["WOR$T GIRL IN AMERICA","Slayyyter",60],["Coco","Parov Stelar",58]],
+mo:[784,849,1017,834,891,1233,980,819,962,1308,826],
+wd:[1131,1068,1126,1302,1451,2223,2202],
+hr:{0:3,3:3,4:17,5:27,6:37,7:1022,8:587,9:551,10:572,11:558,12:713,13:541,14:580,15:661,16:1516,17:1315,18:454,19:462,20:536,21:297,22:46,23:5},
+tm:["They Might Be Giants","The Darkness","Taylor Swift","Taylor Swift","They Might Be Giants","Future Islands","Taylor Swift","The Pretty Reckless","Carly Rae Jepsen","Olivia Rodrigo","Claire Rosinkranz"],
+gen:[["Pop",2812],["Electronic",1897],["Rock",1179],["Alternative",1108],["Electro-Swing",712],["Jazz",472],["Indie",440],["Swing",159],["Folk",156],["Metal",146]],
+nw:[["Claire Rosinkranz",59],["Ladytron",42],["Olivia O’Brien",42],["Melanie Martinez",42],["August Ponthier",39],["Mika",38],["Holly Humberstone",37],["Rebecca Black",36]],
+ad:[["Permission to Land… Again","The Darkness",66],["Steam Powered Stories (10 Year Anniversary)","The Cog Is Dead",50],["folklore: the long pond studio sessions","Taylor Swift",34],["Since I Left You","The Avalanches",33],["THE TORTURED POETS DEPARTMENT: THE ANTHOLOGY","Taylor Swift",31],["No Bad Memories","The Avalanches",31]]};
+const $=i=>document.getElementById(i),f=n=>n.toLocaleString("en-US");
+function rows(id,a,sub){const m=Math.max(...a.map(x=>x[sub?2:1]));$(id).innerHTML=a.map(x=>{const v=x[sub?2:1];return `<div class="row"><div class="n">${x[0]}${sub?`<small>${x[1]}</small>`:""}</div><div class="v">${f(v)}</div><i style="width:${v/m*100}%"></i></div>`}).join("")}
+rows("art",D.art);rows("trk",D.trk,1);rows("alb",D.alb,1);rows("gen",D.gen);rows("new",D.nw);rows("add",D.ad,1);
+function bars(id,lid,a,l){const m=Math.max(...a),mx=a.indexOf(m);$(id).innerHTML=a.map((v,i)=>`<div class="${i==mx?"hi":""}" style="height:${v/m*100}%" title="${l[i]}: ${f(v)}"></div>`).join("");$(lid).innerHTML=l.map(x=>`<span>${x}</span>`).join("")}
+bars("mo","mol",D.mo,["J","F","M","A","M","J","J","A","S","O","N"]);bars("wd","wdl",D.wd,["M","T","W","T","F","S","S"]);
+const mn=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov"];
+$("tm").innerHTML=D.tm.map((a,i)=>`<dt>${mn[i]}</dt><dd>${a}</dd>`).join("");
+// hour dial
+const mh=Math.max(...Object.values(D.hr));let p="";
+for(let h=0;h<24;h++){const v=D.hr[h]||0,r0=34,r1=r0+8+(v/mh)*62,a0=(h-.45)/24*2*Math.PI-Math.PI/2,a1=(h+.45)/24*2*Math.PI-Math.PI/2,c=Math.cos,s=Math.sin;
+p+=`<path fill="${v==mh?"var(--b)":"var(--a)"}" d="M${r0*c(a0)} ${r0*s(a0)}L${r1*c(a0)} ${r1*s(a0)}A${r1} ${r1} 0 0 1 ${r1*c(a1)} ${r1*s(a1)}L${r0*c(a1)} ${r0*s(a1)}A${r0} ${r0} 0 0 0 ${r0*c(a0)} ${r0*s(a0)}Z"><title>${h}:00 - ${f(v)} plays</title></path>`}
+p+=`<g fill="var(--mute)" font-size="9" text-anchor="middle" font-family="IBM Plex Sans,sans-serif"><text y="-98">midnight</text><text x="0" y="108">noon</text></g>`;
+$("dial").innerHTML=p;
+</script></body></html>
