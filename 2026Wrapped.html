@@ -41,6 +41,12 @@ section{padding:38px 0;border-bottom:1px solid var(--rule)}
 dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 18px}dt{color:var(--mute)}dd{margin:0;font-weight:500}
 @media(max-width:700px){.hero{grid-template-columns:1fr}.mar{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:no-preference){.hero svg path{animation:g 1.2s ease-out both}@keyframes g{from{opacity:0}}}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:8px 12px 8px 0;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;color:var(--mute);font-size:13px}
+td:last-child{font-weight:600;color:var(--a)}
 :focus-visible{outline:3px solid var(--b);outline-offset:2px}
 </style></head>
 <body><main>
@@ -56,6 +62,23 @@ dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 18px}dt{color:va
 </div></div>
 <svg id="dial" viewBox="-110 -110 220 220" role="img" aria-label="Plays by hour of day as a 24-hour dial"></svg>
 </div>
+
+<section><h2>Year in context</h2>
+<p class="sub">Both years cover Jan 1 to Nov 27.</p>
+<div class="tw"><table><tr><th>Measure</th><th>2025</th><th>2026</th><th>Change</th></tr>
+<tr><td>Scrobbles</td><td>12,462</td><td>10,503</td><td>-15.7%</td></tr>
+<tr><td>Distinct artists</td><td>1,265</td><td>1,079</td><td>-14.7%</td></tr>
+<tr><td>Distinct tracks</td><td>5,653</td><td>4,682</td><td>-17.2%</td></tr>
+<tr><td>Distinct albums</td><td>1,959</td><td>1,757</td><td>-10.3%</td></tr>
+<tr><td>Active days</td><td>309</td><td>326</td><td>+5.5%</td></tr>
+<tr><td>Top artist</td><td>They Might Be Giants (1,241)</td><td>Taylor Swift (345)</td><td></td></tr></table></div>
+<div class="cols" style="margin-top:26px"><dl>
+<dt>First scrobble</dt><dd>Jan 1, 12:29 a.m. - Trans-Siberian Orchestra, “Old City Bar”</dd>
+<dt>Consistency</dt><dd>98.5% of days (326 of 331); 93.4% in 2025</dd>
+<dt>Daily average</dt><dd>31.7 plays per day; 37.7 in 2025</dd></dl>
+<dl><dt>From new tracks</dt><dd>31.9% of plays (1,913 tracks never scrobbled before 2026)</dd>
+<dt>From new albums</dt><dd>33.1% of plays (346 albums)</dd>
+<dt>From new artists</dt><dd>10.0% of plays</dd></dl></div></section>
 
 <section><h2>Top artists, tracks, albums</h2>
 <p class="sub">They Might Be Giants and Taylor Swift split the top spot almost evenly; a single kids’ album accounts for nearly half of the TMBG plays.</p>
@@ -76,6 +99,10 @@ dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 18px}dt{color:va
 <dt>Longest daily streak</dt><dd>93 days, Jan 25 to Apr 27</dd></dl></div>
 </section>
 
+<section><h2>Music by decade</h2>
+<p class="sub">Plays by release decade from each track’s year tag, with the most-played album in each.</p>
+<div id="dec"></div></section>
+
 <section><h2>Genres</h2>
 <p class="sub">Plays grouped by each track’s primary genre.</p>
 <div id="gen"></div></section>
@@ -93,12 +120,13 @@ mo:[784,849,1017,834,891,1233,980,819,962,1308,826],
 wd:[1131,1068,1126,1302,1451,2223,2202],
 hr:{0:3,3:3,4:17,5:27,6:37,7:1022,8:587,9:551,10:572,11:558,12:713,13:541,14:580,15:661,16:1516,17:1315,18:454,19:462,20:536,21:297,22:46,23:5},
 tm:["They Might Be Giants","The Darkness","Taylor Swift","Taylor Swift","They Might Be Giants","Future Islands","Taylor Swift","The Pretty Reckless","Carly Rae Jepsen","Olivia Rodrigo","Claire Rosinkranz"],
+dec:[["2020s","Glenn Gatsby: Mission Prohibition",5007],["2010s","Swingrowers: Swingrowers",2490],["2000s","They Might Be Giants: Here Come the ABCs",2181],["1990s","Electric Light Orchestra: Strange Magic",379],["1980s","Dire Straits: Money for Nothing",52],["1970s","Pink Floyd: Wish You Were Here 50",52],["1960s","Arlo Guthrie: Alice’s Restaurant",10]],
 gen:[["Pop",2812],["Electronic",1897],["Rock",1179],["Alternative",1108],["Electro-Swing",712],["Jazz",472],["Indie",440],["Swing",159],["Folk",156],["Metal",146]],
 nw:[["Claire Rosinkranz",59],["Ladytron",42],["Olivia O’Brien",42],["Melanie Martinez",42],["August Ponthier",39],["Mika",38],["Holly Humberstone",37],["Rebecca Black",36]],
 ad:[["Permission to Land… Again","The Darkness",66],["Steam Powered Stories (10 Year Anniversary)","The Cog Is Dead",50],["folklore: the long pond studio sessions","Taylor Swift",34],["Since I Left You","The Avalanches",33],["THE TORTURED POETS DEPARTMENT: THE ANTHOLOGY","Taylor Swift",31],["No Bad Memories","The Avalanches",31]]};
 const $=i=>document.getElementById(i),f=n=>n.toLocaleString("en-US");
 function rows(id,a,sub){const m=Math.max(...a.map(x=>x[sub?2:1]));$(id).innerHTML=a.map(x=>{const v=x[sub?2:1];return `<div class="row"><div class="n">${x[0]}${sub?`<small>${x[1]}</small>`:""}</div><div class="v">${f(v)}</div><i style="width:${v/m*100}%"></i></div>`}).join("")}
-rows("art",D.art);rows("trk",D.trk,1);rows("alb",D.alb,1);rows("gen",D.gen);rows("new",D.nw);rows("add",D.ad,1);
+rows("art",D.art);rows("dec",D.dec,1);rows("trk",D.trk,1);rows("alb",D.alb,1);rows("gen",D.gen);rows("new",D.nw);rows("add",D.ad,1);
 function bars(id,lid,a,l){const m=Math.max(...a),mx=a.indexOf(m);$(id).innerHTML=a.map((v,i)=>`<div class="${i==mx?"hi":""}" style="height:${v/m*100}%" title="${l[i]}: ${f(v)}"></div>`).join("");$(lid).innerHTML=l.map(x=>`<span>${x}</span>`).join("")}
 bars("mo","mol",D.mo,["J","F","M","A","M","J","J","A","S","O","N"]);bars("wd","wdl",D.wd,["M","T","W","T","F","S","S"]);
 const mn=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov"];
